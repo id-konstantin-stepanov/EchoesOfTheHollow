@@ -23,7 +23,7 @@ public class PlayerHeadBob : MonoBehaviour
         _playerCrouch = playerCrouch;
     }
 
-    private void Update()
+    private void LateUpdate()
     {
         if (!_inputService.IsGameplayInputEnabled) return;
         ApplyBob();
@@ -44,7 +44,9 @@ public class PlayerHeadBob : MonoBehaviour
         if (_inputService.MoveInput == Vector2.zero)
         {
             _timer = 0f;
-            _currentOffset = Mathf.Lerp(_currentOffset, 0f, _resetSpeed * Time.deltaTime);
+            //_currentOffset = Mathf.Lerp(_currentOffset, 0f, _resetSpeed * Time.deltaTime);
+            float blend = 1f - Mathf.Exp(-_resetSpeed * Time.deltaTime);
+            _currentOffset = Mathf.Lerp(_currentOffset, 0f, blend);
             return;
         }
 

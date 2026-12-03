@@ -4,8 +4,8 @@ using Zenject;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerCrouch : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField] private Transform _cameraRoot;
+    //[Header("References")]
+    //[SerializeField] private Transform _cameraRoot;
 
     [Header("Crouch")]
     [SerializeField] private float _standHeight = 1.8f;
@@ -16,7 +16,6 @@ public class PlayerCrouch : MonoBehaviour
     [SerializeField] private float _standCameraY = 1.6f;
     [SerializeField] private float _crouchCameraY = 0.7f;
 
-    // new Block
     [Header("Ceiling Check")]
     [SerializeField] private LayerMask _ceilingMask;
 
@@ -55,7 +54,6 @@ public class PlayerCrouch : MonoBehaviour
     {
         if (!_inputService.IsCrouchPressed) return;
 
-        // new Block
         if (_isCrouched)
         {
             if (!CanStandUp()) return;
@@ -90,13 +88,14 @@ public class PlayerCrouch : MonoBehaviour
 
     private void SmoothCamera()
     {
-        Vector3 localPosition = _cameraRoot.localPosition;
+        float blend = 1f - Mathf.Exp(-_lerpSpeed * Time.deltaTime);
+        _currentCameraBaseY = Mathf.Lerp(_currentCameraBaseY, _targetCameraY, blend);
+
+        /*Vector3 localPosition = _cameraRoot.localPosition;
         localPosition.y = Mathf.Lerp(localPosition.y, _targetCameraY, _lerpSpeed * Time.deltaTime);
         _currentCameraBaseY = localPosition.y;
-        _cameraRoot.localPosition = localPosition;
+        _cameraRoot.localPosition = localPosition;*/
     }
-
-    // new Block
     private bool CanStandUp()
     {
         Vector3 center = transform.position + _characterController.center;

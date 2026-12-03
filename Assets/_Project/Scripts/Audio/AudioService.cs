@@ -34,6 +34,8 @@ public class AudioService : IInitializable, ITickable
 
     private void OnPlaySound(PlaySoundSignal signal)
     {
+        if (signal.Sound == null) return;
+
         AudioPlayer player = _pool.Spawn();
         player.transform.position = signal.Position;
         AudioMixerGroup mixerGroup = _audioMixerSettings.GetGroup(signal.Sound.Channel);
